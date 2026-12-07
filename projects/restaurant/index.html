@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saffron & Salt — Order Online (Demo)</title>
+<style>
+  :root{--bg:#fbf7f1;--ink:#2a1f17;--muted:#7a6a5c;--brand:#c2410c;--brand2:#9a3412;--card:#fff;--line:#eadfd2}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Georgia,"Times New Roman",serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .sans{font-family:"Segoe UI",system-ui,sans-serif}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .demo-bar{background:var(--ink);color:#f5e9dc;text-align:center;font:13px "Segoe UI",sans-serif;padding:7px}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+  .logo{font-size:26px;font-weight:700;letter-spacing:.5px}
+  .logo span{color:var(--brand)}
+  .cart-btn{font:600 15px "Segoe UI",sans-serif;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:11px 20px;cursor:pointer;display:flex;gap:8px;align-items:center}
+  .count{background:var(--brand);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px}
+  .hero{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding:40px 0 70px}
+  .hero h1{font-size:clamp(40px,5.5vw,66px);line-height:1.05;margin-bottom:20px}
+  .hero h1 i{color:var(--brand)}
+  .hero p{font:18px "Segoe UI",sans-serif;color:var(--muted);margin-bottom:30px;max-width:460px}
+  .cta{font:600 16px "Segoe UI",sans-serif;background:var(--brand);color:#fff;padding:15px 30px;border-radius:999px;display:inline-block}
+  .cta:hover{background:var(--brand2)}
+  .hero-art{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fde68a,#f59e0b 40%,#c2410c 75%,#7c2d12);position:relative;box-shadow:0 40px 80px rgba(194,65,12,.25)}
+  .hero-art::after{content:"🍲";position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(90px,14vw,170px)}
+  .info{display:flex;gap:36px;font:14px "Segoe UI",sans-serif;color:var(--muted);margin-top:34px}
+  .info b{display:block;color:var(--ink);font-size:16px}
+  h2{font-size:40px;margin-bottom:8px}
+  .menu-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:16px;margin-bottom:28px}
+  .filters{display:flex;gap:8px;flex-wrap:wrap}
+  .filters button{font:600 14px "Segoe UI",sans-serif;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 18px;border-radius:999px;cursor:pointer}
+  .filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;padding-bottom:80px}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+  .item .pic{height:150px;display:grid;place-items:center;font-size:72px}
+  .item .body{padding:18px;flex:1;display:flex;flex-direction:column}
+  .item h3{font-size:20px}
+  .item p{font:14px "Segoe UI",sans-serif;color:var(--muted);flex:1;margin:4px 0 14px}
+  .row{display:flex;justify-content:space-between;align-items:center}
+  .price{font:700 18px "Segoe UI",sans-serif}
+  .add{font:600 14px "Segoe UI",sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer}
+  .add:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
+  /* drawer */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:.3s;z-index:20}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:#fff;z-index:21;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column;font-family:"Segoe UI",sans-serif}
+  .open .overlay{opacity:1;pointer-events:auto}
+  .open .drawer{transform:none}
+  .dh{display:flex;justify-content:space-between;align-items:center;padding:22px;border-bottom:1px solid var(--line)}
+  .dh h3{font:700 22px Georgia,serif}
+  .x{border:0;background:none;font-size:26px;cursor:pointer;color:var(--muted)}
+  .lines{flex:1;overflow:auto;padding:12px 22px}
+  .line{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f2ebe3}
+  .line .e{font-size:30px}
+  .line .n{flex:1;font-size:15px}
+  .line .n small{display:block;color:var(--muted)}
+  .qty{display:flex;align-items:center;gap:8px}
+  .qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:16px}
+  .empty{color:var(--muted);text-align:center;padding:50px 0}
+  .df{padding:22px;border-top:1px solid var(--line)}
+  .total{display:flex;justify-content:space-between;font-size:18px;font-weight:700;margin-bottom:14px}
+  .df input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:15px;margin-bottom:10px}
+  .df input:focus{outline:2px solid var(--brand);border-color:transparent}
+  .order{width:100%;border:0;background:var(--brand);color:#fff;font-weight:600;font-size:16px;padding:14px;border-radius:999px;cursor:pointer}
+  .order:disabled{opacity:.4;cursor:not-allowed}
+  .err{color:#b91c1c;font-size:13px;min-height:18px;margin-bottom:6px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:#fff;font:15px "Segoe UI",sans-serif;padding:12px 22px;border-radius:999px;transition:.3s;z-index:30}
+  .toast.show{transform:translate(-50%,0)}
+  .done{text-align:center;padding:40px 10px}
+  .done div{font-size:60px}
+  .done h4{font:700 24px Georgia,serif;margin:8px 0}
+  .done p{color:var(--muted);font-size:15px}
+  footer{border-top:1px solid var(--line);padding:26px 0;font:13px "Segoe UI",sans-serif;color:var(--muted);text-align:center}
+  @media(max-width:800px){.hero{grid-template-columns:1fr}.hero-art{max-width:300px;margin:auto}}
+</style>
+</head>
+<body>
+<div class="demo-bar">Demo project: a concept site built for a portfolio. Not a real restaurant.</div>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="#">Saffron <span>&</span> Salt</a>
+    <button class="cart-btn" id="openCart">🛒 Cart <span class="count" id="count">0</span></button>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <h1>Slow-cooked flavours of the <i>Silk Road</i></h1>
+      <p>Hand-pulled noodles, wood-fired bread and our famous plov, delivered hot to your door in about 35 minutes.</p>
+      <a class="cta" href="#menu">Order now →</a>
+      <div class="info sans">
+        <div><b>35 min</b>Avg. delivery</div>
+        <div><b>4.9 ★</b>Guest rating</div>
+        <div><b>Free</b>Delivery over $30</div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true"></div>
+  </section>
+
+  <section id="menu">
+    <div class="menu-head">
+      <div><h2>Our menu</h2><p class="sans" style="color:var(--muted)">Everything is cooked fresh to order.</p></div>
+      <div class="filters" id="filters"></div>
+    </div>
+    <div class="menu" id="grid"></div>
+  </section>
+</div>
+
+<footer>Saffron & Salt is a portfolio demo · Orders are not sent anywhere</footer>
+
+<div id="shell">
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" aria-label="Cart">
+    <div class="dh"><h3>Your order</h3><button class="x" id="close" aria-label="Close">×</button></div>
+    <div class="lines" id="lines"></div>
+    <div class="df" id="foot">
+      <div class="total"><span>Total</span><span id="total">$0.00</span></div>
+      <input id="name" placeholder="Your name" autocomplete="name">
+      <input id="phone" placeholder="Phone number" autocomplete="tel">
+      <input id="addr" placeholder="Delivery address" autocomplete="street-address">
+      <div class="err" id="err"></div>
+      <button class="order" id="order">Place order</button>
+    </div>
+  </aside>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const MENU = [
+  {id:1,cat:"Mains",e:"🍚",n:"Tashkent Plov",d:"Rice slow-cooked with lamb, carrots, chickpeas and cumin.",p:12.5,bg:"#fde7c8"},
+  {id:2,cat:"Mains",e:"🍜",n:"Lagman",d:"Hand-pulled noodles in a rich beef and vegetable broth.",p:11,bg:"#fbd9c4"},
+  {id:3,cat:"Mains",e:"🥟",n:"Manti (5 pcs)",d:"Steamed dumplings with spiced lamb and onion.",p:10,bg:"#f6e2d2"},
+  {id:4,cat:"Grill",e:"🍢",n:"Lamb Shashlik",d:"Two skewers grilled over charcoal, with pickled onion.",p:14,bg:"#f8d3bd"},
+  {id:5,cat:"Grill",e:"🍗",n:"Chicken Shashlik",d:"Marinated chicken thigh, tomato and herbs.",p:12,bg:"#fae1c9"},
+  {id:6,cat:"Salads",e:"🥗",n:"Achichuk",d:"Tomato, onion and chili salad with fresh basil.",p:6,bg:"#e3f0d6"},
+  {id:7,cat:"Salads",e:"🥒",n:"Garden Salad",d:"Cucumber, radish, dill and yogurt dressing.",p:6.5,bg:"#dcefe0"},
+  {id:8,cat:"Bakery",e:"🫓",n:"Tandoor Bread",d:"Baked to order in our clay oven.",p:3,bg:"#f6e9cf"},
+  {id:9,cat:"Bakery",e:"🥐",n:"Samsa",d:"Flaky pastry with beef, onion and black pepper.",p:4,bg:"#f3e0c4"},
+  {id:10,cat:"Drinks",e:"🍵",n:"Green Tea Pot",d:"Traditional green tea for two.",p:3.5,bg:"#e4efd9"},
+  {id:11,cat:"Drinks",e:"🍹",n:"Cherry Kompot",d:"House-made chilled fruit drink.",p:3,bg:"#f6d6dc"},
+];
+const cart = {};
+let filter = "All";
+const $ = id => document.getElementById(id);
+const money = v => "$" + v.toFixed(2);
+
+function renderFilters(){
+  const cats = ["All", ...new Set(MENU.map(m => m.cat))];
+  $("filters").innerHTML = cats.map(c => `<button class="${c===filter?"on":""}" data-c="${c}">${c}</button>`).join("");
+}
+function renderMenu(){
+  $("grid").innerHTML = MENU.filter(m => filter==="All" || m.cat===filter).map(m => `
+    <div class="item">
+      <div class="pic" style="background:${m.bg}">${m.e}</div>
+      <div class="body"><h3>${m.n}</h3><p>${m.d}</p>
+        <div class="row"><span class="price">${money(m.p)}</span><button class="add" data-id="${m.id}">Add +</button></div>
+      </div>
+    </div>`).join("");
+}
+function renderCart(){
+  const ids = Object.keys(cart);
+  const n = ids.reduce((s,i) => s + cart[i], 0);
+  const total = ids.reduce((s,i) => s + cart[i] * MENU.find(m => m.id==i).p, 0);
+  $("count").textContent = n;
+  $("total").textContent = money(total);
+  $("order").disabled = n === 0;
+  $("lines").innerHTML = n ? ids.map(i => { const m = MENU.find(x => x.id==i); return `
+    <div class="line"><span class="e">${m.e}</span><span class="n">${m.n}<small>${money(m.p)}</small></span>
+      <span class="qty"><button data-q="-1" data-id="${i}">−</button>${cart[i]}<button data-q="1" data-id="${i}">+</button></span></div>`}).join("")
+    : `<div class="empty">Your cart is empty.<br>Add something tasty 🍲</div>`;
+}
+function toast(t){ $("toast").textContent = t; $("toast").classList.add("show"); setTimeout(() => $("toast").classList.remove("show"), 1800); }
+
+$("filters").onclick = e => { if(e.target.dataset.c){ filter = e.target.dataset.c; renderFilters(); renderMenu(); } };
+$("grid").onclick = e => { const id = e.target.dataset.id; if(!id) return; cart[id] = (cart[id]||0) + 1; renderCart(); toast(MENU.find(m => m.id==id).n + " added ✓"); };
+$("lines").onclick = e => { const {id,q} = e.target.dataset; if(!id) return; cart[id] += +q; if(cart[id] <= 0) delete cart[id]; renderCart(); };
+const shell = $("shell");
+$("openCart").onclick = () => shell.classList.add("open");
+$("close").onclick = $("overlay").onclick = () => shell.classList.remove("open");
+
+$("order").onclick = () => {
+  const name = $("name").value.trim(), phone = $("phone").value.trim(), addr = $("addr").value.trim();
+  if(!name || !addr || phone.replace(/\D/g,"").length < 7){ $("err").textContent = "Please fill in your name, a valid phone number and address."; return; }
+  const no = 1000 + Math.floor(Math.random()*9000);
+  // In a real project this is where the order is sent to the owner's Telegram via the bot API (server-side).
+  $("lines").innerHTML = `<div class="done"><div>✅</div><h4>Order #${no} received!</h4><p>Thanks, ${name.replace(/</g,"&lt;")}. In a live version this order would arrive instantly in the restaurant's Telegram chat.</p></div>`;
+  $("foot").style.display = "none";
+  Object.keys(cart).forEach(k => delete cart[k]);
+  $("count").textContent = 0;
+  setTimeout(() => { $("foot").style.display = ""; $("err").textContent = ""; renderCart(); }, 6000);
+};
+
+renderFilters(); renderMenu(); renderCart();
+</script>
+</body>
+</html>
